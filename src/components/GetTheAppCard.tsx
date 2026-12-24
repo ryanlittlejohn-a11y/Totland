@@ -1,3 +1,4 @@
+import { AppStoreButton } from "@/components/AppStoreButton";
 import { APP_STORE_LIVE, APP_STORE_URL, PLAY_STORE_LIVE, PLAY_STORE_URL } from "@/lib/app-links";
 import { L } from "@/lib/i18n";
 import { isNativeApp } from "@/lib/native";
@@ -38,16 +39,7 @@ export function GetTheAppCard() {
       <h2 className="font-ui text-lg font-bold text-ink">{L("Get the app", "Descarga la app")}</h2>
       <p className="mt-1 text-sm text-inksoft">{L("Download Totland to play on your phone or tablet. Offline play comes with Premium.", "Descarga Totland para jugar en tu móvil o tableta. Jugar sin conexión viene con Premium.")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        {APP_STORE_LIVE && (
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl bg-night px-4 py-2.5 font-ui text-sm font-semibold text-cream"
-          >
-            🍎 {L("Download on the App Store", "Descargar en el App Store")}
-          </a>
-        )}
+        {APP_STORE_LIVE && <AppStoreButton />}
         {PLAY_STORE_LIVE && PLAY_STORE_URL && (
           <a
             href={PLAY_STORE_URL}

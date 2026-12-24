@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AppStoreButton } from "@/components/AppStoreButton";
 import { LegalPage } from "@/components/LegalPage";
 import {
   TOTLAND_PRICE_MONTHLY,
@@ -165,6 +166,19 @@ function PricingPage() {
           >
             {L("Subscribe or manage Premium", "Suscribirse o gestionar Premium")}
           </Link>
+        </p>
+      </section>
+
+      <section>
+        <h2>{L("Get the app", "Descarga la app")}</h2>
+        <p>
+          {L(
+            "Totland is free to download from the App Store, with free games plus optional Premium.",
+            "Totland se descarga gratis en el App Store, con juegos gratis y un Premium opcional.",
+          )}
+        </p>
+        <p>
+          <AppStoreButton />
         </p>
       </section>
     </LegalPage>

@@ -312,7 +312,7 @@ function Subscription() {
                   <p>
                     {L(
                       `There isn't an active ${storeName} subscription to manage on this device. If you subscribed on the website, manage it at paddle.net. Canceling keeps premium until the end of your paid period.`,
-                      `No hay ninguna suscripción activa de ${storeName} que gestionar en este dispositivo. Si te suscribiste en la web, gestiónala en paddle.net. Si cancelas, mantienes Premium hasta el final del periodo pagado.`,
+                      `No hay ninguna suscripción activa de ${storeName} que administrar en este dispositivo. Si te suscribiste en la web, adminístrala en paddle.net. Si cancelas, mantienes Premium hasta el final del periodo pagado.`,
                     )}
                   </p>
                 )}
@@ -553,7 +553,7 @@ function Subscription() {
           <li>· {L("Learning data stays on this device unless you sign in to sync child profiles and progress.", "Los datos de aprendizaje se quedan en este dispositivo salvo que inicies sesión para sincronizar perfiles y progreso.")}</li>
           <li>· {L("A signed-in grown-up account stores your email, synced child profiles and progress, and subscription record.", "Una cuenta de adulto con sesión iniciada guarda tu correo, los perfiles y el progreso sincronizados y el registro de suscripción.")}</li>
           <li>· {L("No third-party advertising or behavioural profiling.", "Sin publicidad de terceros ni perfiles de comportamiento.")}</li>
-          <li>· {L("Payment details are handled entirely by our payment provider — they never touch this app.", "Los datos de pago los gestiona por completo nuestro proveedor de pagos; nunca pasan por esta app.")}</li>
+          <li>· {L("Payment details are handled entirely by our payment provider — they never touch this app.", "Los datos de pago los administra por completo nuestro proveedor de pagos; nunca pasan por esta app.")}</li>
           <li>· {L("Purchases, settings and links sit behind the parental gate.", "Las compras, los ajustes y los enlaces están tras el control para adultos.")}</li>
         </ul>
       </section>

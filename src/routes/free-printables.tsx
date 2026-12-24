@@ -214,7 +214,7 @@ export function FreePrintablesPage() {
         <p>
           {L(
             "Black-and-white tracing, connect-the-dots and drawing sheets for ages 2 to 6, free to download and print. Each PDF is made on your device when you press the button, so nothing is uploaded and there is nothing to sign up for. Choose US Letter or A4.",
-            "Hojas en blanco y negro para trazar, unir los puntos y dibujar, para niños de 2 a 6 años, gratis para descargar e imprimir. Cada PDF se crea en tu dispositivo al pulsar el botón, así que no se sube nada y no hay que registrarse. Elige Carta (EE. UU.) o A4.",
+            "Hojas en blanco y negro para trazar, unir los puntos y dibujar, para niños de 2 a 6 años, gratis para descargar e imprimir. Cada PDF se crea en tu dispositivo al presionar el botón, así que no se sube nada y no hay que registrarse. Elige Carta (EE. UU.) o A4.",
           )}
         </p>
       </section>

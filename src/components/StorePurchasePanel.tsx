@@ -146,7 +146,7 @@ export function StorePurchasePanel({ userId, onEntitlementChanged }: Props) {
       <p className="mt-3 text-xs text-inksoft">
         {L(
           `No account needed — you can subscribe and restore with your ${storeName} account alone. Payment is charged to your ${storeName} account. Subscriptions renew automatically unless you cancel at least 24 hours before the period ends; you can manage or cancel them in your device settings.`,
-          `No necesitas cuenta: puedes suscribirte y restaurar solo con tu cuenta de ${storeName}. El pago se carga a tu cuenta de ${storeName}. Las suscripciones se renuevan automáticamente salvo que canceles al menos 24 horas antes de que termine el periodo; puedes gestionarlas o cancelarlas en los ajustes de tu dispositivo.`,
+          `No necesitas cuenta: puedes suscribirte y restaurar solo con tu cuenta de ${storeName}. El pago se carga a tu cuenta de ${storeName}. Las suscripciones se renuevan automáticamente salvo que canceles al menos 24 horas antes de que termine el periodo; puedes administrarlas o cancelarlas en los ajustes de tu dispositivo.`,
         )}
       </p>
       <p className="mt-2 text-xs text-inksoft">

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AREAS, CHARACTERS } from "@/lib/content";
-import { areaWholeLocked, FREE_WORD_FIND_COUNT, GAME_COUNT, WORD_FIND_COUNT } from "@/lib/library-counts";
+import { areaWholeLocked, GAME_COUNT } from "@/lib/library-counts";
 import { GAMES, WORLDS, gameById } from "@/lib/catalog";
 import { useProfile } from "@/lib/profile";
 import { InstallPrompt } from "@/components/InstallPrompt";
@@ -198,7 +198,7 @@ export function Home() {
           to="/worlds"
           className="mt-3 block rounded-2xl bg-card py-3 text-center font-ui font-bold text-ink wood-block"
         >
-          {L(`Browse all ${GAMES.length} games ›`, `Ver los ${GAMES.length} juegos ›`)}
+          {L("Browse all games ›", "Ver todos los juegos ›")}
         </Link>
       </section>
 
@@ -230,7 +230,7 @@ export function Home() {
       <section className="mt-6">
         <div className="flex items-center justify-between px-1">
           <h2 className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-inksoft">{L("Skills to practice", "Habilidades para practicar")}</h2>
-          <span className="font-ui text-xs text-inksoft">{L(`${GAME_COUNT} games + ${WORD_FIND_COUNT} word finds`, `${GAME_COUNT} juegos + ${WORD_FIND_COUNT} sopas de letras`)}</span>
+          <span className="font-ui text-xs text-inksoft">{L("Games and word finds", "Juegos y sopas de letras")}</span>
         </div>
 
         <div className="mt-3 space-y-3">
@@ -289,7 +289,7 @@ export function Home() {
           <div className="min-w-0 flex-1">
             <p className="font-ui text-lg font-bold leading-tight text-ink">{L("Word Finds", "Sopas de letras")}</p>
             <p className="truncate font-ui text-sm text-inksoft">
-              {L(`${WORD_FIND_COUNT} puzzles — first ${FREE_WORD_FIND_COUNT} free`, `${WORD_FIND_COUNT} sopas de letras — las primeras ${FREE_WORD_FIND_COUNT} gratis`)}
+              {L("Some free, more with Premium", "Algunas gratis, más con Premium")}
             </p>
           </div>
           <span className="font-ui text-xl text-inksoft">›</span>

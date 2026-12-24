@@ -151,7 +151,7 @@ export function PricingPage() {
           <li>
             {L(
               "On the website, orders are handled by Paddle, our Merchant of Record.",
-              "En la web, los pedidos los gestiona Paddle, nuestro comerciante de registro (Merchant of Record).",
+              "En la web, los pedidos los procesa Paddle, nuestro comerciante de registro (Merchant of Record).",
             )}
           </li>
           <li>
@@ -190,7 +190,7 @@ export function PricingPage() {
             search={{ checkout: undefined }}
             className="inline-block rounded-xl bg-primary px-5 py-3 font-semibold !text-primary-foreground !no-underline"
           >
-            {L("Subscribe or manage Premium", "Suscribirse o gestionar Premium")}
+            {L("Subscribe or manage Premium", "Suscribirse o administrar Premium")}
           </Link>
         </p>
       </section>

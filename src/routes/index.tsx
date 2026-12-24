@@ -20,9 +20,9 @@ const HOME_COPY = {
   es: {
     title: "Totland: juegos educativos sin anuncios para niños de 2 a 6 años",
     description:
-      "Juegos educativos sin anuncios y que respetan la privacidad, para niños de 2 a 6 años: abecedario, sonidos, trazado, números, colores, figuras y cuentos. Gratis para empezar.",
+      "Juegos educativos sin anuncios y que respetan la privacidad, para niños de 2 a 6 años: abecedario, sonidos de las letras, trazado, números, colores, formas y cuentos. Gratis para empezar.",
     ogDescription:
-      "Juegos cortos para niños pequeños y preescolares: sonidos, trazado de letras y más. Sin anuncios y con privacidad primero; jugar sin conexión es parte de Premium.",
+      "Juegos cortos para niños pequeños y preescolares: sonidos, trazado de letras y más. Sin anuncios y que da prioridad a la privacidad; jugar sin conexión viene con Premium.",
     path: "/es",
   },
 } as const;
@@ -97,7 +97,7 @@ export function Home() {
           </div>
           <div>
             <h1 className="font-ui text-[15px] font-bold leading-tight text-ink">
-              {L("Ad-Free Learning Games for Ages 2–6", "Juegos educativos sin anuncios, de 2 a 6 años")}
+              {L("Ad-Free Learning Games for Ages 2–6", "Juegos educativos sin anuncios para niños de 2 a 6 años")}
             </h1>
             <p className="mt-0.5 font-ui text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-inksoft">
               Totland
@@ -170,8 +170,8 @@ export function Home() {
           className="mt-4 flex items-center justify-between rounded-3xl bg-amber/30 p-4 wood-block"
         >
           <span>
-            <span className="block font-ui text-lg font-bold text-ink">{L("Set up your child", "Configura el perfil")}</span>
-            <span className="block font-ui text-sm text-inksoft">{L("Name, age mode and a play buddy · 1 minute", "Nombre, edad y un amigo de juego · 1 minuto")}</span>
+            <span className="block font-ui text-lg font-bold text-ink">{L("Set up your child", "Configura a tu peque")}</span>
+            <span className="block font-ui text-sm text-inksoft">{L("Name, age mode and a play buddy · 1 minute", "Nombre, edad y un compañero de juego · 1 minuto")}</span>
           </span>
           <span className="text-2xl">✨</span>
         </Link>
@@ -229,7 +229,7 @@ export function Home() {
 
       <section className="mt-6">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-inksoft">{L("Skills to practice", "Habilidades")}</h2>
+          <h2 className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-inksoft">{L("Skills to practice", "Habilidades para practicar")}</h2>
           <span className="font-ui text-xs text-inksoft">{L(`${GAME_COUNT} games + ${WORD_FIND_COUNT} word finds`, `${GAME_COUNT} juegos + ${WORD_FIND_COUNT} sopas de letras`)}</span>
         </div>
 
@@ -254,7 +254,7 @@ export function Home() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-ui text-lg font-bold leading-tight text-ink">{tTitle(a.title)}</p>
-                  <p className="truncate font-ui text-sm text-inksoft">{locked ? L("Premium world", "Mundo premium") : tTitle(a.blurb)}</p>
+                  <p className="truncate font-ui text-sm text-inksoft">{locked ? L("Premium world", "Mundo Premium") : tTitle(a.blurb)}</p>
                    {exploration === null ? (
                      <p className="mt-2 font-ui text-xs font-semibold text-inksoft">{L("Ready to play", "Listo para jugar")}</p>
                    ) : (
@@ -302,7 +302,7 @@ export function Home() {
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-amber/30 text-xl">✨</span>
         <span className="font-ui text-sm font-semibold text-inksoft">
-          {L("Ask a grown-up about Totland Premium", "Pregunta a un adulto por Totland Premium")}
+          {L("Ask a grown-up about Totland Premium", "Pregunta a un adulto sobre Totland Premium")}
         </span>
       </Link>
 

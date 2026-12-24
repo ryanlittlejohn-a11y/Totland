@@ -23,7 +23,7 @@ export function WebLegalFooter() {
       <Link to="/guides/toddler-learning-games" className="underline">{L("Guide", "Guía")}</Link>
       <Link to={es ? "/es/free-printables" : "/free-printables"} className="underline">{L("Free printables", "Imprimibles gratis")}</Link>
       <Link to={es ? "/es/pricing" : "/pricing"} className="underline">{L("Pricing", "Precios")}</Link>
-      <Link to="/terms" className="underline">{L("Terms", "Condiciones")}</Link>
+      <Link to="/terms" className="underline">{L("Terms", "Términos")}</Link>
       <Link to="/privacy" className="underline">{L("Privacy", "Privacidad")}</Link>
       <Link to="/refund" className="underline">{L("Refunds", "Reembolsos")}</Link>
       <Link to="/contact" className="underline">{L("Contact", "Contacto")}</Link>

@@ -82,7 +82,7 @@ export function PricingPage() {
         <p>
           {L(
             "Totland is free games plus optional Premium. There are no ads, and children never need an account.",
-            "Totland son juegos gratis y Premium opcional. No hay anuncios y los niños nunca necesitan una cuenta.",
+            "Totland tiene juegos gratis y un Premium opcional. No hay anuncios y los niños nunca necesitan una cuenta.",
           )}
         </p>
       </section>
@@ -116,7 +116,7 @@ export function PricingPage() {
           <li>
             {L(
               "the premium learning worlds and their activities;",
-              "los mundos de aprendizaje premium y sus actividades;",
+              "los mundos de aprendizaje Premium y sus actividades;",
             )}
           </li>
           <li>
@@ -151,27 +151,28 @@ export function PricingPage() {
           <li>
             {L(
               "On the website, orders are handled by Paddle, our Merchant of Record.",
-              "En la web, los pedidos los gestiona Paddle, nuestro comerciante de registro.",
+              "En la web, los pedidos los gestiona Paddle, nuestro comerciante de registro (Merchant of Record).",
             )}
           </li>
           <li>
             {L(
               "In the iPhone or iPad app, purchases go through Apple's in-app purchase and are billed by Apple.",
-              "En la app para iPhone o iPad, las compras se hacen con las compras dentro de la app de Apple y las factura Apple.",
+              "En la app para iPhone o iPad, las compras se hacen mediante las compras dentro de la app de Apple, y Apple las factura.",
             )}
           </li>
         </ul>
         <p>
           {L(
             "Subscriptions renew automatically until cancelled. Cancel through Paddle's customer portal (website purchases) or your Apple subscription settings (app purchases).",
-            "Las suscripciones se renuevan automáticamente hasta que se cancelan. Cancela en el portal de clientes de Paddle (compras en la web) o en los ajustes de suscripciones de Apple (compras en la app).",
+            "Las suscripciones se renuevan automáticamente hasta que se cancelan. Cancela desde el portal de clientes de Paddle (compras en la web) o desde los ajustes de suscripciones de Apple (compras en la app).",
           )}
         </p>
         <p>
           {L("See the ", "Consulta la ")}
           <Link to="/refund">{L("Refund Policy", "Política de reembolsos")}</Link>{" "}
           {L("and the", "y los")}{" "}
-          <Link to="/terms">{L("Terms & Conditions", "Términos y condiciones")}</Link>.
+          <Link to="/terms">{L("Terms & Conditions", "Términos y condiciones")}</Link>
+          {L("", " (ambos en inglés)")}.
         </p>
       </section>
 

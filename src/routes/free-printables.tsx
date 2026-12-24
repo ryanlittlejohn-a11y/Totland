@@ -34,7 +34,7 @@ const COPY = {
   es: {
     title: "Hojas gratis para trazar para preescolares | Totland",
     description:
-      "Descarga hojas gratis en blanco y negro para trazar, unir puntos y dibujar, para preescolares. Se crean en tu dispositivo, sin registro, en tamaño Carta o A4.",
+      "Descarga hojas gratis en blanco y negro para trazar, unir los puntos y dibujar, para preescolares. Se crean en tu dispositivo, sin registro, en tamaño Carta o A4.",
     path: "/es/free-printables",
   },
 } as const;
@@ -203,7 +203,7 @@ export function FreePrintablesPage() {
   const chip = (on: boolean) =>
     `rounded-xl border px-4 py-2 text-sm font-semibold ${on ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`;
   const thumbLabel = (it: SheetItem) =>
-    `${sheetTitle(it, lang)}${TRACING.includes(it.type) ? `, ${traceStyle === "dot" ? L("dotted outline", "contorno punteado") : L("dashed outline", "contorno discontinuo")}` : ""}`;
+    `${sheetTitle(it, lang)}${TRACING.includes(it.type) ? `, ${traceStyle === "dot" ? L("dotted outline", "contorno punteado") : L("dashed outline", "contorno de guiones")}` : ""}`;
 
   return (
     <LegalPage
@@ -214,7 +214,7 @@ export function FreePrintablesPage() {
         <p>
           {L(
             "Black-and-white tracing, connect-the-dots and drawing sheets for ages 2 to 6, free to download and print. Each PDF is made on your device when you press the button, so nothing is uploaded and there is nothing to sign up for. Choose US Letter or A4.",
-            "Hojas en blanco y negro para trazar, unir puntos y dibujar, para niños de 2 a 6 años, gratis para descargar e imprimir. Cada PDF se crea en tu dispositivo al pulsar el botón, así que no se sube nada y no hay que registrarse. Elige Carta (EE. UU.) o A4.",
+            "Hojas en blanco y negro para trazar, unir los puntos y dibujar, para niños de 2 a 6 años, gratis para descargar e imprimir. Cada PDF se crea en tu dispositivo al pulsar el botón, así que no se sube nada y no hay que registrarse. Elige Carta (EE. UU.) o A4.",
           )}
         </p>
       </section>
@@ -249,7 +249,7 @@ export function FreePrintablesPage() {
           role="group"
           aria-label={L(
             "Outline style for tracing sheets",
-            "Estilo del trazo en las hojas de trazar",
+            "Estilo del contorno en las hojas de trazado",
           )}
         >
           {(["dash", "dot"] as TraceStyle[]).map((s) => (
@@ -263,7 +263,7 @@ export function FreePrintablesPage() {
                 saveTraceStyle(s);
               }}
             >
-              {s === "dash" ? L("Dashed", "Discontinuo") : L("Dotted", "Punteado")}
+              {s === "dash" ? L("Dashed", "De guiones") : L("Dotted", "Punteado")}
             </button>
           ))}
         </div>
@@ -343,37 +343,37 @@ export function FreePrintablesPage() {
           <li>
             {L(
               "Offer a chunky crayon or a short, thick pencil that is easy to hold.",
-              "Ofrece un crayón grueso o un lápiz corto y gordo, fácil de sujetar.",
+              "Ofrece un crayón grueso o un lápiz corto y ancho, fácil de sujetar.",
             )}
           </li>
           <li>
             {L(
               "Start at the dot and follow the arrow; slow and wobbly is fine.",
-              "Empieza en el punto y sigue la flecha; despacio y con altibajos está bien.",
+              "Empieza en el punto y sigue la flecha; ir despacio y con trazos temblorosos está bien.",
             )}
           </li>
           <li>
             {L(
               "Keep sessions short and stop while it is still fun.",
-              "Haz sesiones cortas y para mientras todavía sea divertido.",
+              "Haz sesiones cortas y detente mientras todavía sea divertido.",
             )}
           </li>
           <li>
             {L(
               "Sit together, trace one with them first, and cheer on the trying.",
-              "Siéntate a su lado, traza una primero y celebra el esfuerzo.",
+              "Siéntate a su lado, traza una hoja tú primero y celebra el esfuerzo.",
             )}
           </li>
           <li>
             {L(
               "Try the dotted outline for a lighter guide, or the dashed one for a bolder guide.",
-              "Prueba el contorno punteado para una guía más ligera, o el discontinuo para una más marcada.",
+              "Prueba el contorno punteado para una guía más ligera, o el de guiones para una más marcada.",
             )}
           </li>
           <li>
             {L(
               "Print on plain paper; a clipboard or taped corners keep the sheet from sliding.",
-              "Imprime en papel normal; una tabla con pinza o las esquinas con cinta evitan que la hoja se mueva.",
+              "Imprime en papel normal; una tabla con sujetapapeles o las esquinas pegadas con cinta evitan que la hoja se mueva.",
             )}
           </li>
         </ul>

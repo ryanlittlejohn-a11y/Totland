@@ -18,7 +18,7 @@ const COPY = {
     path: "/pricing",
   },
   es: {
-    title: "Precios de Totland: juegos gratis y Premium opcional | Totland",
+    title: "Precios: juegos gratis y Premium opcional | Totland",
     description:
       "Totland tiene juegos gratis y Premium opcional. Sin anuncios y sin cuentas para niños. Mira qué es gratis, qué desbloquea Premium, los precios en EE. UU. y cómo se cobra.",
     path: "/es/pricing",
@@ -157,7 +157,7 @@ export function PricingPage() {
           <li>
             {L(
               "In the iPhone or iPad app, purchases go through Apple's in-app purchase and are billed by Apple.",
-              "En la app para iPhone o iPad, las compras se hacen mediante las compras dentro de la app de Apple, y Apple las factura.",
+              "En la app para iPhone o iPad, los pagos se hacen con las compras dentro de la app de Apple, y Apple los factura.",
             )}
           </li>
         </ul>

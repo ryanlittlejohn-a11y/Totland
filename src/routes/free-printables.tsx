@@ -32,9 +32,9 @@ const COPY = {
     path: "/free-printables",
   },
   es: {
-    title: "Hojas gratis para trazar para preescolares | Totland",
+    title: "Hojas de trazado gratis para preescolares | Totland",
     description:
-      "Descarga hojas gratis en blanco y negro para trazar, unir los puntos y dibujar, para preescolares. Se crean en tu dispositivo, sin registro, en tamaño Carta o A4.",
+      "Descarga hojas gratis en blanco y negro de trazado, de unir los puntos y de dibujo para preescolares. Se crean en tu dispositivo, sin registro, en tamaño Carta o A4.",
     path: "/es/free-printables",
   },
 } as const;
@@ -223,7 +223,7 @@ export function FreePrintablesPage() {
         aria-labelledby="setup-h"
         className="space-y-3 rounded-2xl border border-border bg-card p-4"
       >
-        <h2 id="setup-h">{L("Page setup", "Configurar página")}</h2>
+        <h2 id="setup-h">{L("Page setup", "Configuración de la página")}</h2>
         <div
           className="flex flex-wrap gap-2"
           role="group"

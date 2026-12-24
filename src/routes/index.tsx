@@ -18,11 +18,11 @@ const HOME_COPY = {
     path: "/",
   },
   es: {
-    title: "Totland: juegos educativos sin anuncios para niños de 2 a 6 años",
+    title: "Totland: juegos educativos sin anuncios, de 2 a 6 años",
     description:
-      "Juegos educativos sin anuncios y que respetan la privacidad, para niños de 2 a 6 años: abecedario, sonidos de las letras, trazado, números, colores, formas y cuentos. Gratis para empezar.",
+      "Juegos sin anuncios que respetan la privacidad, para niños de 2 a 6 años: abecedario, sonidos de las letras, trazado, números, colores, figuras y cuentos. Gratis para empezar.",
     ogDescription:
-      "Juegos cortos para niños pequeños y preescolares: sonidos, trazado de letras y más. Sin anuncios y que da prioridad a la privacidad; jugar sin conexión viene con Premium.",
+      "Juegos cortos para niños pequeños y preescolares: sonidos, trazado de letras y más. Sin anuncios y con la privacidad como prioridad; jugar sin conexión viene con Premium.",
     path: "/es",
   },
 } as const;
@@ -287,9 +287,9 @@ export function Home() {
         >
           <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-plum/25 text-3xl">🔎</span>
           <div className="min-w-0 flex-1">
-            <p className="font-ui text-lg font-bold leading-tight text-ink">{L("Word Finds", "Sopa de letras")}</p>
+            <p className="font-ui text-lg font-bold leading-tight text-ink">{L("Word Finds", "Sopas de letras")}</p>
             <p className="truncate font-ui text-sm text-inksoft">
-              {L(`${WORD_FIND_COUNT} puzzles — first ${FREE_WORD_FIND_COUNT} free`, `${WORD_FIND_COUNT} juegos — los primeros ${FREE_WORD_FIND_COUNT} gratis`)}
+              {L(`${WORD_FIND_COUNT} puzzles — first ${FREE_WORD_FIND_COUNT} free`, `${WORD_FIND_COUNT} sopas de letras — las primeras ${FREE_WORD_FIND_COUNT} gratis`)}
             </p>
           </div>
           <span className="font-ui text-xl text-inksoft">›</span>

@@ -4,6 +4,7 @@ import { areaWholeLocked, FREE_WORD_FIND_COUNT, GAME_COUNT, WORD_FIND_COUNT } fr
 import { GAMES, WORLDS, gameById } from "@/lib/catalog";
 import { useProfile } from "@/lib/profile";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { AppStoreButton } from "@/components/AppStoreButton";
 import { WebLegalFooter } from "@/components/WebLegalFooter";
 import { L, title as tTitle } from "@/lib/i18n";
 import { absolute, esRobotsMeta, hreflangLinks } from "@/lib/lang-route";
@@ -319,6 +320,9 @@ export function Home() {
           "Sin anuncios · Los datos quedan en el dispositivo salvo que inicies sesión para sincronizar",
         )}
       </p>
+      <div className="mt-4 flex justify-center">
+        <AppStoreButton />
+      </div>
       <WebLegalFooter />
       <InstallPrompt />
     </main>

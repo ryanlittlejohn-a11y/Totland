@@ -13,7 +13,7 @@ export const APP_STORE_ID = "6811231464";
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
 /** Flip to true once the Kids-category review clears and the listing is public. */
-export const APP_STORE_LIVE = false;
+export const APP_STORE_LIVE = true;
 
 /** Google Play's package name (same `appId` as capacitor.config.ts / android/app/build.gradle). */
 export const PLAY_STORE_PACKAGE = "app.totland.kids";

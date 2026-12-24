@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
 import { createElement } from "react";
-import { AppStoreButton, appStoreButtonVisible } from "@/components/AppStoreButton";
+import { AppStoreButton, appStoreBadgeSrc, appStoreButtonVisible } from "@/components/AppStoreButton";
 
 describe("AppStoreButton", () => {
   it("shows on the website once the listing is live", () => {
@@ -12,6 +12,10 @@ describe("AppStoreButton", () => {
   });
   it("stays hidden until the listing is live", () => {
     expect(appStoreButtonVisible(false, false)).toBe(false);
+  });
+  it("picks the English or Spanish badge file", () => {
+    expect(appStoreBadgeSrc("en")).toBe("/badges/app-store-en.svg");
+    expect(appStoreBadgeSrc("es")).toBe("/badges/app-store-es.svg");
   });
   it("renders nothing on the server or first paint", () => {
     expect(renderToString(createElement(AppStoreButton))).toBe("");

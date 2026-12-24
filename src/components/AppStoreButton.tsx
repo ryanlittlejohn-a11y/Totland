@@ -38,7 +38,7 @@ export function AppStoreButton({ className = "" }: { className?: string }) {
     setShow(appStoreButtonVisible(isNativeApp()));
   }, []);
   if (!show) return null;
-  const label = L("Download on the App Store", "Descargar en el App Store");
+  const label = L("Download on the App Store", "Descárgalo en el App Store");
   if (badgeFailed) {
     return (
       <a

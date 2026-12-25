@@ -323,7 +323,7 @@ function Dashboard() {
             <input
               type="number"
               min={2}
-              max={6}
+              max={12}
               value={stats.age}
               onChange={(e) =>
                 selected

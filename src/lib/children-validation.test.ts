@@ -82,6 +82,11 @@ describe("child profile save rules", () => {
     for (const age of [3.5, -1, 13, "4"]) expect(() => parseChildInput(save({ age }))).toThrow();
   });
 
+  it("accepts children older than 6, up to 12", () => {
+    for (const age of [7, 12]) expect(parseChildInput(save({ age })).age).toBe(age);
+    expect(() => parseChildInput(save({ age: 13 }))).toThrow();
+  });
+
   it("rejects over-long outfit and background values", () => {
     expect(() => parseChildInput(save({ outfit: "x".repeat(17) }))).toThrow();
     expect(() => parseChildInput(save({ avatarBg: "x".repeat(25) }))).toThrow();

@@ -328,6 +328,9 @@ export function resolveLanguageChosen(
   );
 }
 
+/** The not-yet-saved family of a brand-new device; memory only, cleared on first save. */
+let pendingFamily: Family | null = null;
+
 export function loadFamily(): Family {
   if (typeof window === "undefined") return emptyFamily();
   try {
@@ -361,12 +364,21 @@ export function loadFamily(): Family {
   } catch {
     /* fall through to a fresh family */
   }
-  return emptyFamily();
+  // Brand-new device: nothing is saved yet. Hand back the same placeholder
+  // child on every call until something is saved — a new one each time used
+  // to reach the account as two or three "Friend" children on first sync.
+  pendingFamily ??= emptyFamily();
+  return {
+    ...pendingFamily,
+    children: pendingFamily.children.map((c) => ({ ...c, profile: { ...c.profile } })),
+    settings: { ...pendingFamily.settings, premium: verifiedPremium },
+  };
 }
 
 export function saveFamily(f: Family) {
   if (typeof window === "undefined") return;
   setLang(f.settings.language);
+  pendingFamily = null;
   storageSet(FAMILY_KEY, JSON.stringify(f));
   window.dispatchEvent(new CustomEvent("totland:profile"));
 }

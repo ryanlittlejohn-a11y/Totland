@@ -72,7 +72,7 @@ function Children() {
                   <input
                     type="number"
                     min={2}
-                    max={6}
+                    max={12}
                     value={c.profile.age}
                     onChange={(e) => updateChild(c.id, (p) => ({ ...p, age: Number(e.target.value) }))}
                     className="w-16 rounded-xl bg-card px-2 py-2 text-sm text-ink outline-none ring-1 ring-border"
@@ -155,7 +155,7 @@ function Children() {
             <input
               type="number"
               min={2}
-              max={6}
+              max={12}
               value={age}
               onChange={(e) => setAge(Number(e.target.value))}
               className="w-44 rounded-xl bg-felt px-3 py-2 outline-none ring-1 ring-border"

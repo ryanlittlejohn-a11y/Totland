@@ -194,7 +194,7 @@ function Children() {
         <p className="mt-4 text-xs text-inksoft">
           {L(
             "Signed in on the Subscription tab? Each child's progress is saved to your account, so it follows you to a new phone or tablet.",
-            "¿Has iniciado sesión en la pestaña Suscripción? El progreso de cada peque se guarda en tu cuenta y te acompaña a un móvil o tableta nuevos.",
+            "¿Has iniciado sesión en la pestaña Suscripción? El progreso de cada peque se guarda en tu cuenta y te acompaña a un teléfono o tableta nuevos.",
           )}
         </p>
       </section>

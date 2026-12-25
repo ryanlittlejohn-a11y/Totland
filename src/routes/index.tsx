@@ -1,36 +1,50 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AREAS, CHARACTERS } from "@/lib/content";
-import { areaWholeLocked, FREE_WORD_FIND_COUNT, GAME_COUNT, WORD_FIND_COUNT } from "@/lib/library-counts";
+import { areaWholeLocked, GAME_COUNT } from "@/lib/library-counts";
 import { GAMES, WORLDS, gameById } from "@/lib/catalog";
 import { useProfile } from "@/lib/profile";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { AppStoreButton } from "@/components/AppStoreButton";
 import { WebLegalFooter } from "@/components/WebLegalFooter";
 import { L, title as tTitle } from "@/lib/i18n";
+import { absolute, esRobotsMeta, hreflangLinks } from "@/lib/lang-route";
 
 
-export const Route = createFileRoute("/")({
-  head: () => ({
+const HOME_COPY = {
+  en: {
+    title: "Totland: Ad-Free Learning Games for Ages 2–6",
+    description: `Ad-free, privacy-first learning games for ages 2–6: ABCs, phonics, tracing, numbers, colors, shapes and storybooks. ${GAME_COUNT} short games, free to start.`,
+    ogDescription: `${GAME_COUNT} bite-sized toddler learning games for toddlers and preschoolers — phonics, letter tracing and more. Ad-free and privacy-first, with offline play in Premium.`,
+    path: "/",
+  },
+  es: {
+    title: "Totland: juegos educativos sin anuncios, de 2 a 6 años",
+    description:
+      "Juegos sin anuncios que respetan la privacidad, para niños de 2 a 6 años: abecedario, sonidos de las letras, trazado, números, colores, figuras y cuentos. Gratis para empezar.",
+    ogDescription:
+      "Juegos cortos para niños pequeños y preescolares: sonidos, trazado de letras y más. Sin anuncios y con la privacidad como prioridad; jugar sin conexión viene con Premium.",
+    path: "/es",
+  },
+} as const;
+
+/** Head tags for the home page and its /es twin. */
+export function homeHead(lang: "en" | "es") {
+  const c = HOME_COPY[lang];
+  const url = absolute(c.path);
+  return {
     meta: [
-      { title: "Totland: Ad-Free Learning Games for Ages 2–6" },
-      {
-        name: "description",
-        content:
-          `Ad-free, privacy-first learning games for ages 2–6: ABCs, phonics, tracing, numbers, colors, shapes and storybooks. ${GAME_COUNT} short games, free to start.`,
-      },
-      { property: "og:title", content: "Totland: Ad-Free Learning Games for Ages 2–6" },
-      {
-        property: "og:description",
-        content:
-          `${GAME_COUNT} bite-sized toddler learning games for toddlers and preschoolers — phonics, letter tracing and more. Ad-free and privacy-first, with offline play in Premium.`,
-      },
+      ...(lang === "es" ? esRobotsMeta() : []),
+      { title: c.title },
+      { name: "description", content: c.description },
+      { property: "og:title", content: c.title },
+      { property: "og:description", content: c.ogDescription },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://totland.app/" },
+      { property: "og:url", content: url },
       { property: "og:image", content: "https://totland.app/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://totland.app/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://totland.app/" }],
+    links: [{ rel: "canonical", href: url }, ...hreflangLinks("/")],
     scripts: [
       {
         type: "application/ld+json",
@@ -38,12 +52,11 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: "Totland",
-          url: "https://totland.app/",
+          url,
           applicationCategory: "EducationalApplication",
-          applicationSubCategory: "Early learning games",
+          applicationSubCategory: lang === "es" ? "Juegos de aprendizaje infantil" : "Early learning games",
           operatingSystem: "Web, iOS, Android",
-          description:
-            `Ad-free, privacy-first learning games for ages 2–6: ABCs, phonics, tracing, numbers, colors, shapes and storybooks. ${GAME_COUNT} short games, free to start.`,
+          description: c.description,
           isFamilyFriendly: true,
           inLanguage: ["en", "es"],
           audience: { "@type": "PeopleAudience", suggestedMinAge: 2, suggestedMaxAge: 6 },
@@ -55,7 +68,11 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-  }),
+  };
+}
+
+export const Route = createFileRoute("/")({
+  head: () => homeHead("en"),
   component: Home,
 });
 
@@ -68,7 +85,7 @@ const TINT: Record<string, string> = {
   wood: "bg-wood/30",
 };
 
-function Home() {
+export function Home() {
   const { profile } = useProfile();
 
   return (
@@ -80,7 +97,7 @@ function Home() {
           </div>
           <div>
             <h1 className="font-ui text-[15px] font-bold leading-tight text-ink">
-              {L("Ad-Free Learning Games for Ages 2–6", "Juegos educativos sin anuncios, de 2 a 6 años")}
+              {L("Ad-Free Learning Games for Ages 2–6", "Juegos educativos sin anuncios para niños de 2 a 6 años")}
             </h1>
             <p className="mt-0.5 font-ui text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-inksoft">
               Totland
@@ -153,8 +170,8 @@ function Home() {
           className="mt-4 flex items-center justify-between rounded-3xl bg-amber/30 p-4 wood-block"
         >
           <span>
-            <span className="block font-ui text-lg font-bold text-ink">{L("Set up your child", "Configura el perfil")}</span>
-            <span className="block font-ui text-sm text-inksoft">{L("Name, age mode and a play buddy · 1 minute", "Nombre, edad y un amigo de juego · 1 minuto")}</span>
+            <span className="block font-ui text-lg font-bold text-ink">{L("Set up your child", "Configura a tu peque")}</span>
+            <span className="block font-ui text-sm text-inksoft">{L("Name, age mode and a play buddy · 1 minute", "Nombre, edad y un compañero de juego · 1 minuto")}</span>
           </span>
           <span className="text-2xl">✨</span>
         </Link>
@@ -181,7 +198,7 @@ function Home() {
           to="/worlds"
           className="mt-3 block rounded-2xl bg-card py-3 text-center font-ui font-bold text-ink wood-block"
         >
-          {L(`Browse all ${GAMES.length} games ›`, `Ver los ${GAMES.length} juegos ›`)}
+          {L("Browse all games ›", "Ver todos los juegos ›")}
         </Link>
       </section>
 
@@ -212,8 +229,8 @@ function Home() {
 
       <section className="mt-6">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-inksoft">{L("Skills to practice", "Habilidades")}</h2>
-          <span className="font-ui text-xs text-inksoft">{L(`${GAME_COUNT} games + ${WORD_FIND_COUNT} word finds`, `${GAME_COUNT} juegos + ${WORD_FIND_COUNT} sopas de letras`)}</span>
+          <h2 className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-inksoft">{L("Skills to practice", "Habilidades para practicar")}</h2>
+          <span className="font-ui text-xs text-inksoft">{L("Games and word finds", "Juegos y sopas de letras")}</span>
         </div>
 
         <div className="mt-3 space-y-3">
@@ -237,7 +254,7 @@ function Home() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-ui text-lg font-bold leading-tight text-ink">{tTitle(a.title)}</p>
-                  <p className="truncate font-ui text-sm text-inksoft">{locked ? L("Premium world", "Mundo premium") : tTitle(a.blurb)}</p>
+                  <p className="truncate font-ui text-sm text-inksoft">{locked ? L("Premium world", "Mundo Premium") : tTitle(a.blurb)}</p>
                    {exploration === null ? (
                      <p className="mt-2 font-ui text-xs font-semibold text-inksoft">{L("Ready to play", "Listo para jugar")}</p>
                    ) : (
@@ -270,9 +287,9 @@ function Home() {
         >
           <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-plum/25 text-3xl">🔎</span>
           <div className="min-w-0 flex-1">
-            <p className="font-ui text-lg font-bold leading-tight text-ink">{L("Word Finds", "Sopa de letras")}</p>
+            <p className="font-ui text-lg font-bold leading-tight text-ink">{L("Word Finds", "Sopas de letras")}</p>
             <p className="truncate font-ui text-sm text-inksoft">
-              {L(`${WORD_FIND_COUNT} puzzles — first ${FREE_WORD_FIND_COUNT} free`, `${WORD_FIND_COUNT} juegos — los primeros ${FREE_WORD_FIND_COUNT} gratis`)}
+              {L("Some free, more with Premium", "Algunas gratis, más con Premium")}
             </p>
           </div>
           <span className="font-ui text-xl text-inksoft">›</span>
@@ -285,7 +302,7 @@ function Home() {
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-amber/30 text-xl">✨</span>
         <span className="font-ui text-sm font-semibold text-inksoft">
-          {L("Ask a grown-up about Totland Premium", "Pregunta a un adulto por Totland Premium")}
+          {L("Ask a grown-up about Totland Premium", "Pregunta a un adulto sobre Totland Premium")}
         </span>
       </Link>
 

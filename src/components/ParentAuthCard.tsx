@@ -80,13 +80,13 @@ export function ParentAuthCard() {
     <section className="rounded-3xl bg-card p-5 wood-block">
       <h2 className="font-ui text-lg font-bold text-ink">
         {mode === "signin"
-          ? L("Sign in to manage your subscription", "Inicia sesión para gestionar tu suscripción")
+          ? L("Sign in to manage your subscription", "Inicia sesión para administrar tu suscripción")
           : L("Create a grown-up account", "Crea una cuenta de adulto")}
       </h2>
       <p className="mt-2 text-sm text-inksoft">
         {L(
           "A grown-up account keeps your subscription safe and lets you use premium on every device — phone, tablet, or a new install. Children never sign in.",
-          "Una cuenta de adulto protege tu suscripción y te deja usar Premium en todos tus dispositivos: móvil, tableta o una instalación nueva. Los peques nunca inician sesión.",
+          "Una cuenta de adulto protege tu suscripción y te deja usar Premium en todos tus dispositivos: teléfono, tableta o una instalación nueva. Los peques nunca inician sesión.",
         )}
       </p>
 

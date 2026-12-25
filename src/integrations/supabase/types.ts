@@ -19,18 +19,19 @@ export type Database = {
           age: number
           avatar_bg: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           name: string
           outfit: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age?: number
           avatar_bg?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           outfit?: string
@@ -41,7 +42,7 @@ export type Database = {
           age?: number
           avatar_bg?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           outfit?: string
@@ -60,6 +61,7 @@ export type Database = {
           replied_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -87,17 +89,18 @@ export type Database = {
           created_at: string
           id: string
           rc_app_user_id: string
-          row_data: Json
+          row_data: NonNullable<Json>
           subscription_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string | null
           claimed_by?: string | null
           created_at?: string
           id?: string
           rc_app_user_id: string
-          row_data: Json
+          row_data: NonNullable<Json>
           subscription_id: string
           updated_at?: string
         }
@@ -107,7 +110,7 @@ export type Database = {
           created_at?: string
           id?: string
           rc_app_user_id?: string
-          row_data?: Json
+          row_data?: NonNullable<Json>
           subscription_id?: string
           updated_at?: string
         }
@@ -130,6 +133,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -170,6 +174,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           caller_hash: string
           created_at?: string

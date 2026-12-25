@@ -60,26 +60,45 @@ export function CountBuildGame({
     }
   }, [hydrated, set, level]);
 
+  // Wording is spoken from the shared voice library by exact text, so these
+  // strings must match the recorded clips (singular when the target is 1).
+  const one = set?.target === 1;
   const prompt = set
     ? scene === "garden"
       ? L(
-          `Plant ${set.target} flowers, then press Done.`,
-          `Planta ${set.target} flores y pulsa Listo.`,
+          one
+            ? "Plant 1 flower, then press Done."
+            : `Plant ${set.target} flowers, then press Done.`,
+          one
+            ? "Planta 1 flor y presiona Listo."
+            : `Planta ${set.target} flores y presiona Listo.`,
         )
       : scene === "jar"
         ? L(
-            `Put ${set.target} stars in the jar, then press Done.`,
-            `Pon ${set.target} estrellas en el bote y pulsa Listo.`,
+            one
+              ? "Put 1 star in the jar, then press Done."
+              : `Put ${set.target} stars in the jar, then press Done.`,
+            one
+              ? "Pon 1 estrella en el bote y presiona Listo."
+              : `Pon ${set.target} estrellas en el bote y presiona Listo.`,
           )
         : scene === "basket"
           ? L(
-              `Put ${set.target} apples in the basket, then press Done.`,
-              `Pon ${set.target} manzanas en la cesta y pulsa Listo.`,
+              one
+                ? "Put 1 apple in the basket, then press Done."
+                : `Put ${set.target} apples in the basket, then press Done.`,
+              one
+                ? "Pon 1 manzana en la cesta y presiona Listo."
+                : `Pon ${set.target} manzanas en la cesta y presiona Listo.`,
             )
           : L(
-          `Hook ${set.target} carriages to the train, then press Go.`,
-          `Engancha ${set.target} vagones al tren y pulsa Vamos.`,
-        )
+              one
+                ? "Hook 1 carriage to the train, then press Go."
+                : `Hook ${set.target} carriages to the train, then press Go.`,
+              one
+                ? "Engancha 1 vagón al tren y presiona Vamos."
+                : `Engancha ${set.target} vagones al tren y presiona Vamos.`,
+            )
     : "";
   useEffect(() => {
     if (set) say(prompt);

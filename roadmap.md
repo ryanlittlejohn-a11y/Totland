@@ -419,3 +419,4 @@
 - [ ] Ryan: real-device check (quiet tone loudness, music stays off, Next button reach, VoiceOver)
 - [ ] Large mode — Build B, later (separate switch)
 - [x] Social cards Nov 2026: 6 portrait PNGs + ZIP in Files (/mnt/documents/social/2026-11/cards)
+- [x] Narration: recorded 44 Count-and-Build lines ahead of the "presiona"/singular text change (40 ES Lucy, 4 EN Hannah, 1,806 chars, 790 credits) — 2026-12-25, all 44 downloaded as MP3 and found by the lookup-only scan; CountBuildGame.tsx text NOT changed yet

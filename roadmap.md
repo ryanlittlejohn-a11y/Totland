@@ -425,4 +425,8 @@
 - [x] "Premium stays on offline": accepted, no code change (Ryan chose A1); finding ignored with his reason
 - [x] Child profile save: server-side shape and size checks in children.functions.ts (UUID id on save and delete, name up to 40, whole-number age, short outfit/background, progress up to 64 KB as a plain object, stars and gamesCompleted non-negative whole numbers; no star ceiling) + tests; real sync checked with a test parent; "unearned stars" remainder accepted
 - [x] Read-only check of the very high star counts: old Memory game finish loop (fixed 2026-10-18), on Ryan's own account; rows left untouched
-- [ ] Not approved yet: a brand-new device creates extra placeholder "Friend" children on first sync (seen during the sync check)
+- [x] Brand-new device no longer creates extra placeholder "Friend" children on first sync: the first placeholder family is remembered in memory until saved (profile.ts) + tests; two-browser check shows one placeholder per new device; no existing rows cleaned up or deleted
+- [ ] Not approved: a new device signing in to an account that already has children still adds its one placeholder "Friend" (needs a separate sync rule)
+- [ ] Not approved: cleanup of existing duplicate placeholder rows (1 account, 1 extra row as of 2026-12-25)
+- [x] Children older than 6: the three age boxes now go up to 12 (validation stays 0–12); no "ages 2–6" wording changed; checked a 9-year-old gets the Reader games and syncs
+- [ ] Ryan, before the next iOS build is released: on TestFlight, sign in on the current build, install the new build over it, and check the parent is still signed in and Premium shows (the backend address in .env changed on the platform side, so the saved-session name changes; .env left to the platform)

@@ -420,3 +420,9 @@
 - [ ] Large mode — Build B, later (separate switch)
 - [x] Social cards Nov 2026: 6 portrait PNGs + ZIP in Files (/mnt/documents/social/2026-11/cards)
 - [x] Narration: recorded 44 Count-and-Build lines ahead of the "presiona"/singular text change (40 ES Lucy, 4 EN Hannah, 1,806 chars, 790 credits) — 2026-12-25, all 44 downloaded as MP3 and found by the lookup-only scan; CountBuildGame.tsx text NOT changed yet
+
+## Security warnings (decided 2026-12-25)
+- [x] "Premium stays on offline": accepted, no code change (Ryan chose A1); finding ignored with his reason
+- [x] Child profile save: server-side shape and size checks in children.functions.ts (UUID id on save and delete, name up to 40, whole-number age, short outfit/background, progress up to 64 KB as a plain object, stars and gamesCompleted non-negative whole numbers; no star ceiling) + tests; real sync checked with a test parent; "unearned stars" remainder accepted
+- [x] Read-only check of the very high star counts: old Memory game finish loop (fixed 2026-10-18), on Ryan's own account; rows left untouched
+- [ ] Not approved yet: a brand-new device creates extra placeholder "Friend" children on first sync (seen during the sync check)

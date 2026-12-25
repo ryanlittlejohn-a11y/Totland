@@ -1,114 +1,129 @@
-# Two security warnings: explanation and separate proposals
+# Three separate questions: backend address, duplicate placeholder children, children older than 6
 
-Nothing has been changed. Each proposal below can be approved or declined on its own. Neither one needs a change to the parental gate, sign-in or sign-up, the purchase, restore or payment flows, the narration limit, the voice-clips bucket, or any dependency.
-
-Both findings are rated Warning. Neither lets anyone read another family's data, and neither spends your money.
+Nothing has been changed for this plan. Each proposal can be approved or declined on its own. None touches purchases, sign-in code, the parental gate, the narration limit or packages, and nothing is published.
 
 ---
 
-## Proposal A: "Any signed-in user can keep premium access offline"
+## Proposal 1: the `.env` address change
 
-### 1. What is exposed today
+### Who changed it
 
-The scanner's title overstates it. This is not "any signed-in user": it needs a family that really did have Premium, and it is about how long Premium stays on after it is withdrawn.
+- I did not edit `.env`. It already showed as modified when I first looked at the project state at 00:35 UTC, before I had written any code in that turn.
+- Commit `5715c09` ("Update plan") is an automatic platform save, not one of my commits. It swept up everything in the working folder at that moment: the `.env` change plus my two in-progress files. My own commit for that work is `ea046ec` and does not include `.env`.
+- The sign-in session the platform issued to my test browser in the same turn was already keyed to the new address, which fits a platform-side switch. I could not find a published Lovable page that describes this switch, so "the platform changed it" is my conclusion from the evidence, not a documented fact.
 
-How it works now (read from `src/hooks/useEntitlementSync.ts`, `src/lib/profile.ts`, `src/components/OfflineGate.tsx`):
+### Is it the same backend and data
 
-- Premium is held only in memory as two answers that are combined: the store's answer (Apple/Google, through RevenueCat's on-device record) and the account's answer (our `subscriptions` table, written only by the Paddle and RevenueCat webhooks). It is never read from device storage.
-- When the launch check runs with no internet, it keeps whatever answer it last had (`if (offline) return;`, line 66).
-- When the store says "no", the launch check never clears an earlier store "yes" from the same session. Only the subscription screen (`useStoreEntitlement`) and sign-out clear it.
+Yes, as far as I can test read-only. I asked both addresses the same questions and got identical answers:
 
-Concrete example: a parent buys Premium in the iPhone app, gets a refund from Apple, and keeps the phone in airplane mode. The refund reaches our backend (the row becomes `expired`), but the phone cannot hear about it, so Premium games and offline play keep working until the phone is next online. Smaller variant: the app stays open across an expiry and keeps Premium until it is restarted.
+- Same sign-in settings (email, Google and Apple on).
+- Same signing keys.
+- Same database answer and same storage answer for a voice clip.
+- The project ID in `.env` is unchanged.
 
-Who can do it: only someone who already paid at least once, and only on their own device.
+### What keeps working
 
-Cost: no money leaves your account. Offline play uses no backend and no narration credits. It is lost revenue from a refunded or lapsed customer, limited to the time their device stays offline.
+- **Sign-up, sign-in, confirmation emails:** both addresses reach the same sign-in service. Google sign-in started from the new address still returns through the old `supabase.co` address, so links and callbacks that point at the old address keep working.
+- **Paddle and RevenueCat webhooks:** they call `totland.app/api/public/...`, not the backend address, so they are unaffected.
+- **voice-clips storage:** read on the server through the backend address; both resolve to the same bucket.
+- **iOS app on Codemagic:** `.env` is tracked in the repository and `bun run build:app` reads it, so the next build will bundle the new address.
 
-One thing I could not confirm from here: how long RevenueCat's own on-device record keeps saying "active" with no internet. That is decided inside their SDK, not in our code.
+### One real side effect to know about
 
-### 2. Smallest fix
+The app keeps a signed-in parent's session under a name derived from the backend address (the generated client sets no fixed name). With the new address that name changes, so:
 
-A device with no internet cannot learn about a refund, so no change can close this fully without weakening offline Premium, which you require to keep working. The honest choice is between:
+- On the website after the next publish, and in the iOS app after the next build, a parent who is already signed in will most likely appear signed out once and need to sign in again.
+- Children, stars and settings on the device are not affected.
+- Apple or Google Play Premium is not affected (it comes from the store on the device).
+- A web (Paddle) subscriber using the app would lose Premium until they sign in again.
 
-- **A1 (recommended): accept and record it.** No code change. Mark the finding as accepted with the reason "offline Premium is a paid feature; access is re-checked whenever the device is online; exposure is limited to previously paying customers." Smallest possible, zero risk to paying families.
-- **A2 (optional small tightening), one file, `src/hooks/useEntitlementSync.ts`:** when the launch check gets a definite store answer of "no" while online, also call `setStorePremium(false)` before asking the backend. A failed or timed-out store check must stay "unknown" and change nothing, so `storePremium()` would return `true | false | null` instead of `true | false`. This closes the "app left open after refund or expiry" variant once the device is online again. It does not change anything while offline.
+I have not reproduced this sign-out on a real device; it follows from how the session is stored.
 
-I do not recommend a third option (expiring Premium on a timer while offline): it would need the expiry date kept somewhere and could lock out a paying family on a long trip.
+### Recommendation
 
-### 3. What it could break
+Leave it to the platform: do not revert, and do not hand-edit `.env` (it is a platform-managed file, and a manual revert would likely be overwritten again). Decision for you:
 
-- A1: nothing; no code changes.
-- A2, checked path by path:
-  - Premium family offline, after purchase, restore or reinstall: unchanged. The new line only runs when the device is online and the store gave a definite "no".
-  - Paddle web subscription: unchanged. The web has no store answer; the backend answer still decides.
-  - Apple purchase and restore: the purchase and restore code (`StorePurchasePanel.tsx`, `purchases.ts`) is not touched. Risk to check: straight after a purchase, the store must already answer "yes" so the new line cannot briefly lock games. Covered by the test below.
-  - Sign-in and sign-up: untouched. Sign-out already clears the store answer today.
-  - Child profile sync and stars: untouched.
-- A2 is a subscription-area change, so it needs your explicit approval under your standing rule.
-
-### 4. Testing and data
-
-- Before: add a failing test showing store "yes" then store definite "no" (online) leaves Premium on.
-- After (A2): tests for definite "no" online clears it; store unknown/timeout keeps it; offline keeps it; store "yes" plus backend "no" stays unlocked; purchase then immediate re-check stays unlocked. Existing `premium-sources.test.ts` must still pass.
-- Device check for you on TestFlight, since I cannot run Apple purchases here: buy or restore, airplane mode, relaunch, confirm Premium offline still works.
-- No data migration. No existing rows touched. No database, policy or setting change.
+- **1a (recommended):** keep it, accept a one-time re-sign-in, and verify on TestFlight before releasing the next iOS build: sign in on the current build, install the new build over it, and check whether you are still signed in and whether Premium shows.
+- **1b:** if a silent sign-out is not acceptable, I can plan a small carry-over of the saved session from the old name to the new one at app start. That is a sign-in area change and would need its own approval; I am not proposing it now.
 
 ---
 
-## Proposal B: "Any signed-in user can give their child unearned stars"
+## Proposal 2: duplicate placeholder "Friend" children
 
-### 1. What is exposed today
+### Cause
 
-- Table `public.child_profiles`, column `data` (the child's saved progress as JSON: stars, games completed, badges, companions, stickers).
-- Written by the `upsertChild` server action in `src/lib/children.functions.ts`. It requires sign-in, forces `user_id` to the caller, and saves whatever JSON text it is sent with no checks on its content or size.
-- The table's policies already limit every read and write to the parent's own rows (`auth.uid() = user_id`). I confirmed a parent cannot touch another family's children.
+- `src/lib/profile.ts` lines 307–314: `emptyFamily()` creates a child with a new random id every time it is called.
+- `src/lib/profile.ts` line 364: on a device with nothing saved yet, `loadFamily()` returns `emptyFamily()` without saving it, so every call invents a different child.
+- `src/hooks/useChildSync.ts` line 41: the sync loads the family (child A, never saved) and line 64 uploads it.
+- `src/hooks/useChildSync.ts` line 94: it calls `loadFamily()` again to pick up play during the sync. Still nothing saved, so it gets a different child B.
+- `src/lib/profile.ts` line 431: `mergeSyncedFamily` treats B as "created locally during the sync" and keeps it, marked unsaved, so the next sync uploads B too.
 
-Concrete example: a signed-in parent sends their own child's profile with `"stars": 999999`. It is saved, synced back to their devices, and the badge rules (`checkBadges` in `profile.ts`) then award "Star Collector" and the parrot companion.
+Result: two (sometimes three) "Friend" rows from one new device. My sync check last turn showed exactly this: two on the first browser, three more on the second.
 
-Who can do it: any signed-in parent, to their own children only.
+### How many real families
 
-Cost: fairness only, and only inside their own family. Stars buy nothing: Premium games are locked by the verified Premium answer, never by stars, and a `premium` value inside this JSON is ignored on load. There are no leaderboards or shared rewards. The one real (small) risk is that the action accepts JSON of any size, so someone could store very large rows.
+Read-only count of all 14 rows in 6 accounts:
 
-By design, progress is earned on the device (so play works offline) and then copied up, so the backend can never prove a star was earned. A parent can already do the same by editing their own device's storage.
+- 1 account has two untouched "Friend" rows created in the same second (the clear duplicate pattern).
+- 2 accounts have a single untouched "Friend" row (one placeholder, not a duplicate).
+- Your own account has three rows named "Friend", but each has some play on it, so none is an untouched placeholder.
+- 1 account has five children created in the same minute with other names, and 1 has a single row; neither matches the pattern.
 
-Live data, read-only check: 14 child profiles in 6 families; largest row is 5.6 KB. One family has two children with 456,274 and 187,065 stars and 228,131 and 62,355 games completed, both last saved 2026-11-06. That is not normal play. I have not determined whether it was testing, deliberate editing or a counting bug.
+So one account is clearly affected today, by one extra row.
 
-### 2. Smallest fix
+### Smallest fix
 
-One file, `src/lib/children.functions.ts`, validation only (using `zod`, already installed):
+One file, `src/lib/profile.ts`: remember the first placeholder family in memory, so repeated `loadFamily()` calls on a brand-new device return the same child until it is saved. About four lines.
 
-- `id` must be a UUID; `name` 1 to 40 characters; `age` a whole number in the app's range; `outfit` and `avatarBg` short strings.
-- `data` must be at most 64 KB of text, parse to a plain object, and have `stars` and `gamesCompleted` as non-negative whole numbers when present.
-- Bad input is rejected with a clear error instead of being saved.
+- It deletes nothing and changes no saved data.
+- It does not write to device storage any earlier than today, so it cannot overwrite a real child's progress on a phone whose saved data has not finished loading.
+- Once anything is saved, the existing code path is used exactly as now.
 
-Why this is the smallest: no database, policy, trigger or client change, and it closes the only part with a real cost (unbounded size and malformed data). It does not, and cannot, prove stars were earned. I would then mark the "unearned stars" part as accepted with that reason.
+Tests: two `loadFamily()` calls on an empty device return the same child id; a simulated first sync leaves exactly one child; a device with saved children is unaffected; existing 188 tests still pass. Then repeat the two-browser sync check with a temporary test parent and confirm one row per new device, removing only the rows that check creates.
 
-Not proposed: a star ceiling or a "stars may only grow by N per save" rule. The first would block the family above from syncing; the second would reject a child who played for days offline and then syncs.
+What it does not fix: a new device signing in to an account that already has children still adds its one placeholder "Friend". Stopping that needs a sync rule ("do not upload an untouched placeholder when the account already has children"); I can plan it separately if you want it.
 
-Optional separate step, only if you want it: look into the one family with very high counts (read-only) to rule out a counting bug.
+### Safe cleanup of existing duplicates (described only, not run)
 
-### 3. What it could break
+- Candidates: rows named "Friend" with 0 stars, 0 games, no days played, no stickers, no skills, not onboarded.
+- Only in accounts where another child remains, keeping the oldest row, so no account ends up with no child.
+- List the exact row ids for your approval first, then delete by those ids only.
+- Today that would be 1 row. Devices that still hold the removed child would simply stop seeing it after their next sync only if it is unedited there; a device that has since played on it would upload it again, so no progress is lost.
 
-- Stars earned normally: unaffected. No limit on how many, only that the number is a real, non-negative whole number.
-- Child profile sync: the sync sends exactly these fields today. Risk to check: a child name longer than the cap, or an old profile with an unexpected shape, would stop syncing for that child. I will set the caps from what the app's own screens allow and confirm all 14 existing rows pass before changing anything.
-- Offline Premium, Paddle, Apple purchase and restore, sign-in and sign-up: not touched; this action is not on any of those paths.
+---
 
-### 4. Testing and data
+## Proposal 3: children older than 6
 
-- Before: read-only query confirming every existing row passes the proposed rules (size and number checks already confirmed: max 5.6 KB, no non-numeric stars).
-- After: tests for a normal profile accepted; a large-star profile accepted; oversized data rejected; non-object data rejected; negative or text stars rejected; bad id rejected. Then one real sync in the preview with a signed-in test parent, checking the row saves and reads back.
-- No data migration. No existing rows changed. No policy or database change.
+### What the app does today for ages 7 to 12
+
+- **Onboarding (`welcome.tsx`):** asks for an age group (Explorer, Learner, Reader), not a number, and stores age 3, 4 or 5 from it. An older child picks Reader.
+- **Parent screens (`parent.children.tsx`, `parent.index.tsx`):** three age boxes with arrows limited to 2–6. Typing 7–12 is accepted and saved; only the arrows stop at 6, and the browser may mark the box as out of range.
+- **Which games show (`play.$area.index.tsx` line 18, `world.$worldId.tsx` line 33):** the chosen age group decides. Age is only a fallback when no group was chosen: 3 or under is Explorer, 4 is Learner, anything higher is Reader. So 7–12 lands on Reader, the most advanced set, and "Show all ages" still works.
+- **Difficulty:** adapts per skill from the child's answers, not from age, so it behaves the same above 6.
+- **Sync and validation:** the server check from last turn accepts whole-number ages 0–12, and the database column has no age limit. Nothing rejects a 7–12 year old.
+
+Conclusion: older children are not blocked anywhere. The only rough edge is the arrows stopping at 6.
+
+### Smallest change
+
+- Raise the upper limit on the three age boxes from 6 to 12 (two files, three numbers). No wording changes, so nothing that says "ages 2–6" in the app, store, website or marketing is touched.
+- Keep the validation ceiling at 12. It matches the boxes, and the lower bound stays 0 so a box that is briefly empty while being retyped does not pause sync.
+- No change to age groups, game lists or difficulty.
+
+Tests: add a validation test that ages 7 and 12 are accepted and 13 rejected; check in the preview that the arrows reach 12, that a 9-year-old profile shows the Reader games, and that it syncs.
+
+If you would rather not invite ages above 6 in the interface at all, the alternative is to change nothing: it already works when typed.
 
 ---
 
 ## Technical details
 
-- A2 change: in `verify()`, `storePremium()` returns `null` on unavailable/timeout/throw; `if (fromStore === true) { setStorePremium(true); return; }`, then `if (fromStore === false && !offline && !cancelled) setStorePremium(false);`. The offline early return on line 66 stays as is. New tests sit beside `premium-sources.test.ts`.
-- B change: replace the pass-through `inputValidator` in `upsertChild` with a zod schema plus a `superRefine` on `data` (length, `JSON.parse`, plain object, numeric fields). `listChildren` and `deleteChild` unchanged apart from a UUID check on `deleteChild`'s `id`.
-- Neither proposal bundles package updates or unrelated roadmap edits, and nothing is published.
+- Proposal 1: both hosts returned byte-identical `/auth/v1/settings` and JWKS, the same REST and storage status codes, and the same Google authorize redirect (callback on `zxxwhsgcryyzfjfeqahg.supabase.co`). `src/integrations/supabase/client.ts` (generated, not to be edited) passes no `storageKey`, so supabase-js derives `sb-<host label>-auth-token` from the URL.
+- Proposal 2: add `let pendingFamily: Family | null` in `profile.ts`; `loadFamily()` fallthrough returns `pendingFamily ??= emptyFamily()`; `saveFamily()` clears it. The `premium` field on the cached settings is refreshed from `verifiedPremium` on each return, as the stored path does.
+- Proposal 3: `max={6}` to `max={12}` at `parent.children.tsx` lines 75 and 158 and `parent.index.tsx` line 326; `children.functions.ts` age rule unchanged.
 
 ## Decisions needed
 
-1. Proposal A: A1 (accept, no code) or A2 (small tightening)?
-2. Proposal B: approve the validation, and accept the "cannot prove stars were earned" remainder?
-3. Should I look into the one family with very high star counts as a separate read-only check?
+1. Proposal 1: keep and test on TestFlight (1a), or plan the session carry-over (1b)?
+2. Proposal 2: approve the in-memory fix? Do you also want the exact cleanup list prepared for approval?
+3. Proposal 3: raise the age boxes to 12, or leave everything as is?

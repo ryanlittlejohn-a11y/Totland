@@ -1,38 +1,52 @@
-# Social artwork and reels: scope and cost
+# Record 44 Count-and-Build narration clips
 
-## 1. What I can produce
-- Static cards: real PNG files, 1080x1350 (Instagram/Facebook portrait) and 1200x630 (Facebook link/landscape). Approach: an HTML template using your real fonts (Baloo 2, Nunito Sans) and colours, rendered to PNG in a headless browser. Text comes out exactly right with no AI spelling errors, and your artwork stays pixel-true.
-- Reels: real silent MP4s, 1080x1920, 8–15 s, with captions built in. Made with simple motion (fades, gentle slides, a slow zoom on a still) or by putting captions over Ryan's own screen recordings. I won't make AI-generated "gameplay" or fake app screens.
-- Not realistic: AI video of your mascot that stays on-model, or footage that looks like the app. Both break the rules.
+## What I checked just now (nothing changed)
+- The 44 lines you listed come to exactly 44 lines and 1,806 characters, with 44 distinct library keys.
+- None of the 44 is in the `voice-clips` library yet, so all 44 need recording.
+- The workspace I work in already has the ElevenLabs key and the backend storage access it needs. This is the same route used for the earlier narration batches.
+- `CountBuildGame.tsx` still says "pulsa" and will stay that way in this task.
 
-## 2. Proposed 8 cards (copy for review)
-| # | Theme | Headline | Small line |
-|---|---|---|---|
-| 1 | Storybooks | Story time, at their pace | Read-along stories in English and Spanish |
-| 2 | Flash cards (Premium) | Flash cards for little learners | Part of Totland Premium |
-| 3 | Puzzles | Little puzzles, big focus | Jigsaws made for small hands |
-| 4 | Beginning sounds | What sound does it start with? | Beginning-sound games for early readers |
-| 5 | Word finds | Find the word | Gentle word-finding games for new readers |
-| 6 | Question for parents | What does learning play look like at your house? | Tell us in the comments |
-| 7 | Grown-up check | Grown-ups first | Purchases and settings sit behind a grown-up check |
-| 8 | Printables | Print a page, take a break from screens | Free sample sheets on the website |
+## Approach: one-off script in my workspace, no endpoint
+I will run a single throwaway script from my own workspace. Nothing is added to the app: no route, no server function, no secret, no change to `speakText` or its 40-per-hour limit. The public limit is not touched or bypassed, because the script never goes through the app at all.
 
-Before rendering, I'll check every line against the app: that the stories have both languages, that word finds and the flash cards are Premium, and that the jigsaw wording is accurate.
+## Files
+- Added to the project: none.
+- Removed from the project: none.
+- Changed in the project: `roadmap.md` only (one ticked line recording the batch).
+- The script lives in a temporary folder outside the project and is deleted when the run is verified.
 
-Artwork I'd reuse (no new characters): the jigsaw pictures in `src/assets/jigsaw` and `src/assets/jigsaw-vehicles`, the Totland T icon/profile, the Facebook cover style, and the cleared gameplay crop from the dots ad. Cards 1, 2, 4 and 5 work best with your real screenshots. If those are missing, I'd use plain type-only cards rather than invent anything.
+## Who can run it
+Only this session. The script is never committed, published or reachable by URL, and it reads the keys from the workspace without printing them. There is nothing left afterwards that could spend ElevenLabs credits.
 
-## 3. Where files live
-- Output goes to Files under `/mnt/documents/social/2026-11/` (cards/, reels/, captions.md, plus a ZIP). It stays outside the project, so it can't reach the website or the app.
-- Checked: the app bundle is copied only from the website build output (`scripts/prepare-native-bundle.mjs`), and `CAP_BUILD` in `vite.config.ts` controls the app build. Only `public/` and imported `src/` files ship. Nothing in Files gets bundled.
-- Downloads: PNG cards, MP4 reels, and one ZIP.
-- Risk to app code: none. No project files change.
+## Steps
+1. Build the 44 lines from your templates (singular for 1), collapse whitespace and trim, then compute each key exactly as the app does: sha256 of `<lang>:<text>`, file `<hex>.mp3`.
+2. Guards before any spend:
+   - stop if the total is over 5,000 characters (expected 1,806);
+   - stop if the line count is not 44 or any line fails the app's allowed-text rule;
+   - read the ElevenLabs balance and stop if it cannot cover the batch.
+3. For each line, in order:
+   - if the key is already in the library, skip it;
+   - otherwise make one request to ElevenLabs, with no retry;
+   - on 401, 402 or 429, stop the whole run immediately; any other failure also stops the run and is reported, never looped;
+   - check the reply is a non-empty MP3, then save it with content type `audio/mpeg`, upsert on.
+4. Verify (below), update `roadmap.md`, delete the script.
 
-## 4. Credit estimate (rough)
-- (a) 8 cards with the HTML-to-PNG method: about 15–30 credits of agent work. No image-generation fees, and every card is checked by eye. Landscape versions add about 5–10.
-- (b) 4 reels made from the cards with simple motion (FFmpeg): about 20–40 credits. With Ryan's recordings plus captions: about the same. Generated-video reels: much more (each clip costs extra) and riskier, so I don't recommend them.
-- Cheapest sensible option: 8 HTML-rendered portrait cards, then 4 simple-motion reels from the same cards or Ryan's clips. Total about 35–70 credits.
+## Verification of the 44 clips
+- Download every one of the 44 keys back from the library and confirm each is non-empty and starts with a valid MP3 header.
+- Run the app's own lookup-only path (`allowGenerate: false`) for all 44 lines and confirm 44 of 44 are found, which proves the keys match what the game will ask for.
+- Re-read the ElevenLabs balance after a short wait and report credits used and credits remaining.
+- Report the per-line list: text, language, key, file size, and whether it was recorded or skipped.
 
-## Decisions for Ryan
-- Approve or edit the copy above.
-- Will you send screen recordings and screenshots (storybook, flash cards, beginning sounds, word find)?
-- Portrait only, or portrait plus landscape?
+## If the run stops part-way
+Already-saved clips stay. I report which lines are missing and wait for you; a later re-run skips what exists, so nothing is recorded twice.
+
+## Technical details
+- Settings copied from `src/lib/tts.functions.ts`: model `eleven_multilingual_v2`, `output_format=mp3_44100_128` as a query parameter, voice settings stability 0.5, similarity_boost 0.75, style 0.4, use_speaker_boost true, speed 0.95.
+- Voices: Hannah `ZSNL4hPqCnqoMPaI4jGX` for `en`, Lucy `Bh4tkGuEEIADxUACafG5` for `es`.
+- Requests run one at a time, not in parallel, so a stop condition halts spend at once.
+- Storage writes use the service role from the workspace environment; no policy or bucket setting changes.
+
+## Not in this task
+- No change to `CountBuildGame.tsx` or any game code, tests, catalog, auth, payments, parental gate or Premium.
+- No publish.
+- The old "pulsa" clips stay in the library, so the current wording keeps working until you change the text.
